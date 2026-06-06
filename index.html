@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Nguyễn Việt Quang</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F2EC;
+    --surface: #FDFBF7;
+    --green: #1A5C3A;
+    --green-mid: #2D8A5A;
+    --green-light: #E8F3EC;
+    --green-pale: #F0F7F2;
+    --ink: #1C1C1A;
+    --ink2: #4A4A46;
+    --ink3: #8A8A84;
+    --border: #DDD9D0;
+    --accent: #C8A96E;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,242,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 0; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink2);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover { background: var(--green-light); color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 2rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-inner { width: 100%; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-tag span { width: 6px; height: 6px; background: var(--green-mid); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+  .hero-desc {
+    font-size: 18px;
+    color: var(--ink2);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 3rem;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink2);
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-mid); }
+  .hero-scroll {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--ink3);
+    font-size: 13px;
+  }
+  .scroll-line { width: 40px; height: 1px; background: var(--ink3); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 3rem;
+  }
+  .eyebrow-num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .eyebrow-line { flex: 1; height: 1px; background: var(--border); }
+  .eyebrow-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--green); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media(max-width:640px){ .about-grid { grid-template-columns: 1fr; } }
+  .about-text { font-size: 16px; color: var(--ink2); line-height: 1.8; }
+  .about-text p { margin-bottom: 1rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-goals { }
+  .goal-item {
+    display: flex; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .goal-item:last-child { border-bottom: none; }
+  .goal-num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 24px;
+    padding-top: 2px;
+  }
+  .goal-text { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+  .goal-text strong { color: var(--ink); font-weight: 500; display: block; margin-bottom: 2px; }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 1px; }
+  .project-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+  }
+  .project-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .project-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .project-num-badge {
+    width: 36px; height: 36px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--green);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .project-header-text { flex: 1; }
+  .project-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .project-sub { font-size: 13px; color: var(--ink3); }
+  .project-toggle {
+    color: var(--ink3);
+    font-size: 18px;
+    transition: transform 0.25s;
+  }
+  .project-item.open .project-toggle { transform: rotate(45deg); }
+  .project-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .project-item.open .project-body { display: block; }
+  .project-content { padding-top: 1.25rem; }
+  .content-section { margin-bottom: 1.25rem; }
+  .content-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 6px;
+  }
+  .content-text {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+  .result-list { list-style: none; }
+  .result-list li {
+    padding: 5px 0;
+    font-size: 14px;
+    color: var(--ink2);
+    padding-left: 18px;
+    position: relative;
+  }
+  .result-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 13px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-mid);
+  }
+  .media-placeholder {
+    background: var(--green-pale);
+    border: 1px dashed var(--green-mid);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 13px;
+    color: var(--green);
+    margin-top: 1rem;
+  }
+
+  /* SUMMARY */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 3rem;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .summary-card-icon {
+    width: 40px; height: 40px;
+    background: var(--green-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 1rem;
+  }
+  .summary-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .summary-card p { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+
+  .reflection-block {
+    background: var(--green);
+    color: white;
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+  .reflection-block h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+  .reflection-block p {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+  .reflection-block p:last-child { margin-bottom: 0; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink3);
+    background: var(--surface);
+  }
+  footer strong { color: var(--green); }
+
+  /* ANIMATE ON LOAD */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.2s; }
+  .d3 { animation-delay: 0.3s; }
+  .d4 { animation-delay: 0.4s; }
+  .d5 { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">NVQ Portfolio</div>
+  <div class="nav-links">
+    <a href="#about">Giới thiệu</a>
+    <a href="#projects">Dự án</a>
+    <a href="#summary">Tổng kết</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag fade-in d1"><span></span> Digital Portfolio · 2024–2025</div>
+    <h1 class="fade-in d2">
+      Nguyễn<br>
+      <em>Việt Quang</em>
+    </h1>
+    <p class="hero-desc fade-in d3">
+      Sinh viên ngành Khoa học Máy tính với niềm đam mê công nghệ số, trí tuệ nhân tạo và ứng dụng thực tiễn của lập trình trong cuộc sống.
+    </p>
+    <div class="hero-meta fade-in d4">
+      <span class="pill"><span class="pill-dot"></span> Khoa học Máy tính</span>
+      <span class="pill"><span class="pill-dot"></span> AI & Học máy</span>
+      <span class="pill"><span class="pill-dot"></span> Công nghệ số</span>
+    </div>
+    <div class="hero-scroll fade-in d5">
+      <div class="scroll-line"></div>
+      <span>Cuộn xuống để xem</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">01</span>
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-label">Giới thiệu</span>
+  </div>
+  <h2 class="section-title">Xin chào, tôi là<br><em>Việt Quang</em></h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Tôi là Nguyễn Việt Quang, sinh viên ngành Khoa học Máy tính. Tôi có niềm đam mê với công nghệ số, trí tuệ nhân tạo và các ứng dụng thực tiễn của lập trình trong cuộc sống hằng ngày.</p>
+      <p>Portfolio này được xây dựng trong khuôn khổ môn học <strong>"Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo"</strong>, tổng hợp các kỹ năng số mà tôi đã tích lũy qua từng bài tập thành phần.</p>
+      <p>Mục tiêu của tôi là không chỉ học về công nghệ, mà còn hiểu cách sử dụng nó một cách có trách nhiệm và sáng tạo để tạo ra giá trị thực sự.</p>
+    </div>
+    <div class="about-goals">
+      <div class="goal-item">
+        <span class="goal-num">①</span>
+        <div class="goal-text">
+          <strong>Nền tảng Khoa học Máy tính</strong>
+          Nắm vững các khái niệm cốt lõi và công nghệ số hiện đại
+        </div>
+      </div>
+      <div class="goal-item">
+        <span class="goal-num">②</span>
+        <div class="goal-text">
+          <strong>Kỹ năng AI có trách nhiệm</strong>
+          Phát triển khả năng sử dụng AI hiệu quả và có đạo đức
+        </div>
+      </div>
+      <div class="goal-item">
+        <span class="goal-num">③</span>
+        <div class="goal-text">
+          <strong>Tư duy phân tích</strong>
+          Xây dựng kỹ năng giải quyết vấn đề trong môi trường số
+        </div>
+      </div>
+      <div class="goal-item">
+        <span class="goal-num">④</span>
+        <div class="goal-text">
+          <strong>Sẵn sàng cho sự nghiệp</strong>
+          Chuẩn bị nền tảng vững chắc cho lĩnh vực Công nghệ thông tin
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">02</span>
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-label">Các bài tập thành phần</span>
+  </div>
+  <h2 class="section-title">Dự án &<br><em>Thành quả</em></h2>
+
+  <div class="projects-list">
+
+    <!-- Bài 1 -->
+    <div class="project-item" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-num-badge">1</div>
+        <div class="project-header-text">
+          <div class="project-title">Quản lý tệp tin và thư mục</div>
+          <div class="project-sub">Bài 1 · Mục 1.4 — Máy tính và các thiết bị ngoại vi</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-content">
+          <div class="content-section">
+            <div class="content-label">Mục tiêu</div>
+            <div class="content-text">Thiết lập cấu trúc thư mục tối ưu và áp dụng quy tắc đặt tên tệp hệ thống, khoa học cho việc quản lý tài liệu học tập.</div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Kết quả thực hiện</div>
+            <ul class="result-list">
+              <li>Xây dựng cấu trúc thư mục có hệ thống theo năm học và môn học</li>
+              <li>Áp dụng quy tắc đặt tên tệp rõ ràng, nhất quán theo định dạng YYYY-MM-DD_TenFile</li>
+              <li>Tổ chức phân loại: Bài giảng / Bài tập / Tài liệu tham khảo</li>
+              <li>Cấu trúc thư mục logic, dễ điều hướng và tìm kiếm</li>
+            </ul>
+          </div>
+          <div class="media-placeholder">📁 [Đính kèm ảnh chụp cấu trúc thư mục đã thiết lập]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bài 2 -->
+    <div class="project-item" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-num-badge">2</div>
+        <div class="project-header-text">
+          <div class="project-title">Tìm kiếm và đánh giá thông tin học thuật</div>
+          <div class="project-sub">Bài 2 · Mục 2.4 — Khai thác dữ liệu và thông tin</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-content">
+          <div class="content-section">
+            <div class="content-label">Mục tiêu</div>
+            <div class="content-text">Sử dụng các toán tử tìm kiếm nâng cao để tìm tài liệu học thuật đáng tin cậy và xây dựng kỹ năng đánh giá độ tin cậy của nguồn tin.</div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Kết quả thực hiện</div>
+            <ul class="result-list">
+              <li>Áp dụng thành thạo 4+ toán tử tìm kiếm: site:, filetype:, dấu ngoặc kép, OR/AND</li>
+              <li>Tìm kiếm trên Google Scholar, Semantic Scholar và các cơ sở dữ liệu học thuật uy tín</li>
+              <li>Thực hiện bảng đánh giá nguồn tin theo tiêu chí: Tác giả / Độ tin cậy / Tính cập nhật</li>
+              <li>Phân tích chiến lược tìm kiếm và tối ưu hóa từ khóa</li>
+            </ul>
+          </div>
+          <div class="media-placeholder">🔍 [Đính kèm ảnh chụp kết quả tìm kiếm và bảng đánh giá nguồn tin]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bài 3 -->
+    <div class="project-item" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-num-badge">3</div>
+        <div class="project-header-text">
+          <div class="project-title">Viết Prompt hiệu quả</div>
+          <div class="project-sub">Bài 3 · Mục 3.4 — Tổng quan về trí tuệ nhân tạo</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-content">
+          <div class="content-section">
+            <div class="content-label">Mục tiêu</div>
+            <div class="content-text">Áp dụng kỹ thuật Prompt Engineering để tối ưu hóa kết quả đầu ra từ AI cho các tác vụ học tập.</div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">So sánh Prompt</div>
+            <div class="content-text">
+              <strong style="color:#1A5C3A;display:block;margin-bottom:4px;">Prompt ban đầu:</strong>
+              "Giải thích về machine learning"
+              <br><br>
+              <strong style="color:#1A5C3A;display:block;margin-bottom:4px;">Prompt cải tiến (theo Prompt Engineering):</strong>
+              "Đóng vai giảng viên đại học, giải thích khái niệm Machine Learning cho sinh viên năm 1 bằng ngôn ngữ đơn giản, kèm 2 ví dụ thực tế trong cuộc sống hàng ngày và 1 bài tập nhỏ để kiểm tra hiểu biết."
+            </div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Kết quả & nhận xét</div>
+            <ul class="result-list">
+              <li>Prompt cải tiến cho ra nội dung có cấu trúc rõ ràng hơn, phù hợp trình độ</li>
+              <li>Áp dụng hiệu quả nguyên tắc: vai trò, bối cảnh, định dạng đầu ra mong muốn</li>
+              <li>So sánh và giải thích logic sự khác biệt giữa hai prompt</li>
+            </ul>
+          </div>
+          <div class="media-placeholder">✍️ [Đính kèm ảnh chụp kết quả từ cả hai prompt để so sánh]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bài 4 -->
+    <div class="project-item" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-num-badge">4</div>
+        <div class="project-header-text">
+          <div class="project-title">Hợp tác trực tuyến trong dự án nhóm</div>
+          <div class="project-sub">Bài 4 · Mục 4.4 — Giao tiếp và hợp tác trong môi trường số</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-content">
+          <div class="content-section">
+            <div class="content-label">Mục tiêu</div>
+            <div class="content-text">Sử dụng công cụ quản lý dự án nhóm để lập kế hoạch, phân công và theo dõi tiến độ công việc hiệu quả.</div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Kết quả thực hiện</div>
+            <ul class="result-list">
+              <li>Công cụ sử dụng: Trello / Notion / Google Workspace để quản lý dự án</li>
+              <li>Phân công nhiệm vụ rõ ràng với deadline cụ thể cho từng thành viên</li>
+              <li>Theo dõi tiến độ qua bảng Kanban: To-do → In Progress → Done</li>
+              <li>Phối hợp trực tuyến hiệu quả qua Google Meet và nhóm chat</li>
+              <li>Tối ưu hóa quy trình làm việc nhóm trong môi trường số</li>
+            </ul>
+          </div>
+          <div class="media-placeholder">🤝 [Đính kèm ảnh chụp bảng phân công và minh chứng sử dụng công cụ]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bài 5 -->
+    <div class="project-item" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-num-badge">5</div>
+        <div class="project-header-text">
+          <div class="project-title">Sáng tạo nội dung với AI tạo sinh</div>
+          <div class="project-sub">Bài 5 · Mục 5.4 — Sáng tạo nội dung số</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-content">
+          <div class="content-section">
+            <div class="content-label">Mục tiêu</div>
+            <div class="content-text">Tạo ra sản phẩm nội dung số hoàn thiện và chuyên nghiệp với sự hỗ trợ của các công cụ AI tạo sinh.</div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Sản phẩm & quy trình</div>
+            <ul class="result-list">
+              <li>Sản phẩm: [Bài viết / Hình ảnh / Video] về chủ đề [Tên chủ đề cụ thể]</li>
+              <li>Công cụ AI đã sử dụng: Claude / ChatGPT / Midjourney / Canva AI</li>
+              <li>Quy trình: Lên ý tưởng → Viết prompt → Tạo bản nháp → Chỉnh sửa → Hoàn thiện</li>
+              <li>Sản phẩm cuối đã được cá nhân hóa, không phụ thuộc hoàn toàn vào AI</li>
+              <li>Tích hợp nhiều tính năng nâng cao của các công cụ AI</li>
+            </ul>
+          </div>
+          <div class="media-placeholder">🎨 [Đính kèm sản phẩm nội dung số hoàn thiện: hình ảnh, video hoặc bài viết]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bài 6 -->
+    <div class="project-item" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-num-badge">6</div>
+        <div class="project-header-text">
+          <div class="project-title">AI có trách nhiệm trong học tập</div>
+          <div class="project-sub">Bài 6 · Mục 6.4 — An toàn và liêm chính học thuật</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-content">
+          <div class="content-section">
+            <div class="content-label">Mục tiêu</div>
+            <div class="content-text">Xây dựng bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu và phân tích thực tiễn.</div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Bộ nguyên tắc cá nhân (5–7 điều)</div>
+            <ul class="result-list">
+              <li><strong>Minh bạch:</strong> Luôn ghi rõ khi có sử dụng AI hỗ trợ trong bài làm</li>
+              <li><strong>Kiểm chứng:</strong> Không chấp nhận kết quả AI mà không kiểm tra tính chính xác</li>
+              <li><strong>Tư duy phản biện:</strong> Dùng AI như công cụ hỗ trợ, không phụ thuộc hoàn toàn</li>
+              <li><strong>Bảo mật:</strong> Không chia sẻ thông tin cá nhân/nhạy cảm với AI</li>
+              <li><strong>Liêm chính học thuật:</strong> Không dùng AI để gian lận hoặc đạo văn</li>
+              <li><strong>Đạo đức:</strong> Nhận thức các vấn đề đạo đức AI và tác động xã hội</li>
+            </ul>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Phân tích sâu</div>
+            <div class="content-text">Mỗi nguyên tắc được phân tích liên kết với các nghiên cứu về đạo đức AI, thách thức liêm chính học thuật và các giải pháp thực tiễn đề xuất.</div>
+          </div>
+          <div class="media-placeholder">⚖️ [Đính kèm bộ nguyên tắc đầy đủ và phân tích liên kết với nghiên cứu]</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">03</span>
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-label">Tổng kết</span>
+  </div>
+  <h2 class="section-title">Nhìn lại<br><em>hành trình</em></h2>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-card-icon">🔗</div>
+      <h3>Kỹ năng kết nối</h3>
+      <p>Nhận ra các kỹ năng số liên kết chặt chẽ với nhau: tìm kiếm thông tin tốt hỗ trợ viết Prompt hiệu quả hơn; tổ chức tệp tốt giúp quản lý dự án nhóm dễ dàng hơn.</p>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-icon">🧠</div>
+      <h3>Tư duy phản biện</h3>
+      <p>Học cách không chấp nhận kết quả AI một cách mù quáng — kiểm chứng thông tin, đánh giá nguồn tin và duy trì tư duy độc lập là kỹ năng thiết yếu trong thời đại số.</p>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-icon">⚡</div>
+      <h3>Prompt Engineering</h3>
+      <p>Biết cách "giao tiếp" hiệu quả với AI là kỹ năng thiết yếu trong thời đại số — một prompt tốt có thể tạo ra sự khác biệt hoàn toàn về chất lượng kết quả.</p>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-icon">🌱</div>
+      <h3>Sử dụng AI có đạo đức</h3>
+      <p>Công nghệ chỉ tốt khi được dùng đúng cách và có đạo đức. Học cách xác định ranh giới giữa hỗ trợ AI và tự làm là bài học quan trọng nhất của tôi.</p>
+    </div>
+  </div>
+
+  <div class="reflection-block">
+    <h3>Suy ngẫm cuối cùng</h3>
+    <p>Sau khi hoàn thành dự án Portfolio này, tôi nhận ra rằng việc học không chỉ dừng lại ở việc hoàn thành bài tập mà còn ở quá trình phản tư và kết nối các kiến thức với nhau.</p>
+    <p>Điểm đáng nhớ nhất: lần đầu tiên tạo ra một sản phẩm nội dung hoàn chỉnh với sự hỗ trợ của AI và cảm nhận được sức mạnh của công nghệ khi được sử dụng đúng cách.</p>
+    <p>Bài học rút ra: <strong>Công nghệ số không thay thế con người, mà nó khuếch đại khả năng của những người biết cách sử dụng nó.</strong></p>
+  </div>
+</section>
+
+<footer>
+  <p>Portfolio của <strong>Nguyễn Việt Quang</strong> · Khoa học Máy tính · Môn Nhập môn Công nghệ số & Ứng dụng TTNT</p>
+  <p style="margin-top:6px;font-size:12px;">Được xây dựng như một minh chứng cho hành trình học tập trong thế giới số</p>
+</footer>
+
+<script>
+function toggleProject(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.project-item').forEach(p => p.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
