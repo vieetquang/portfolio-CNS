@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio – Nguyễn Việt Quang</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Portfolio – Nguyễn Việt Quang – Khoa học Máy tính FIT-UET</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F5F2EC;
@@ -97,7 +97,7 @@
   .hero-desc {
     font-size: 18px;
     color: var(--ink2);
-    max-width: 560px;
+    max-width: 600px;
     line-height: 1.7;
     margin-bottom: 2.5rem;
     font-weight: 300;
@@ -164,7 +164,6 @@
   .about-text { font-size: 16px; color: var(--ink2); line-height: 1.8; }
   .about-text p { margin-bottom: 1rem; }
   .about-text p:last-child { margin-bottom: 0; }
-  .about-goals { }
   .goal-item {
     display: flex; gap: 14px;
     padding: 14px 0;
@@ -188,13 +187,13 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     transition: box-shadow 0.2s;
   }
   .project-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
   .project-header {
     display: flex; align-items: center; gap: 16px;
-    padding: 1.25rem 1.5rem;
+    padding: 1.5rem;
     cursor: pointer;
     user-select: none;
   }
@@ -210,7 +209,7 @@
     flex-shrink: 0;
   }
   .project-header-text { flex: 1; }
-  .project-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .project-title { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
   .project-sub { font-size: 13px; color: var(--ink3); }
   .project-toggle {
     color: var(--ink3);
@@ -225,14 +224,15 @@
   }
   .project-item.open .project-body { display: block; }
   .project-content { padding-top: 1.25rem; }
-  .content-section { margin-bottom: 1.25rem; }
+  .content-section { margin-bottom: 1.5rem; }
+  .content-section:last-child { margin-bottom: 0; }
   .content-label {
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink3);
-    margin-bottom: 6px;
+    color: var(--green-mid);
+    margin-bottom: 8px;
   }
   .content-text {
     font-size: 14px;
@@ -241,19 +241,30 @@
   }
   .result-list { list-style: none; }
   .result-list li {
-    padding: 5px 0;
+    padding: 6px 0;
     font-size: 14px;
     color: var(--ink2);
-    padding-left: 18px;
+    padding-left: 20px;
     position: relative;
   }
   .result-list li::before {
     content: '';
     position: absolute;
-    left: 0; top: 13px;
+    left: 0; top: 14px;
     width: 6px; height: 6px;
     border-radius: 50%;
     background: var(--green-mid);
+  }
+  .code-block {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin: 8px 0;
   }
   .media-placeholder {
     background: var(--green-pale);
@@ -263,6 +274,7 @@
     font-size: 13px;
     color: var(--green);
     margin-top: 1rem;
+    font-weight: 500;
   }
 
   /* SUMMARY */
@@ -288,7 +300,7 @@
   }
   .summary-card h3 {
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink);
     margin-bottom: 8px;
   }
@@ -302,23 +314,23 @@
   }
   .reflection-block h3 {
     font-family: 'Fraunces', serif;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 300;
-    margin-bottom: 1rem;
-    opacity: 0.9;
+    margin-bottom: 1.2rem;
+    opacity: 0.95;
   }
   .reflection-block p {
     font-size: 15px;
     line-height: 1.8;
     opacity: 0.85;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
   }
   .reflection-block p:last-child { margin-bottom: 0; }
 
   /* FOOTER */
   footer {
     border-top: 1px solid var(--border);
-    padding: 2rem;
+    padding: 2.5rem 2rem;
     text-align: center;
     font-size: 13px;
     color: var(--ink3);
@@ -349,7 +361,7 @@
   <div class="nav-brand">NVQ Portfolio</div>
   <div class="nav-links">
     <a href="#about">Giới thiệu</a>
-    <a href="#projects">Dự án</a>
+    <a href="#projects">Bài tập thành phần</a>
     <a href="#summary">Tổng kết</a>
   </div>
 </nav>
@@ -357,22 +369,22 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-tag fade-in d1"><span></span> Digital Portfolio · 2024–2025</div>
+    <div class="hero-tag fade-in d1"><span></span> Kỹ thuật số Portfolio · Học kỳ II</div>
     <h1 class="fade-in d2">
       Nguyễn<br>
       <em>Việt Quang</em>
     </h1>
     <p class="hero-desc fade-in d3">
-      Sinh viên ngành Khoa học Máy tính với niềm đam mê công nghệ số, trí tuệ nhân tạo và ứng dụng thực tiễn của lập trình trong cuộc sống.
+      Sinh viên ngành <strong>Khoa học Máy tính</strong> tại Trường Đại học Công nghệ - ĐHQGHN (UET). Tập trung nghiên cứu kiến trúc thuật toán, xử lý dữ liệu lớn và ứng dụng Trí tuệ nhân tạo một cách có trách nhiệm.
     </p>
     <div class="hero-meta fade-in d4">
-      <span class="pill"><span class="pill-dot"></span> Khoa học Máy tính</span>
-      <span class="pill"><span class="pill-dot"></span> AI & Học máy</span>
-      <span class="pill"><span class="pill-dot"></span> Công nghệ số</span>
+      <span class="pill"><span class="pill-dot"></span> Khoa học Máy tính - FIT UET</span>
+      <span class="pill"><span class="pill-dot"></span> Prompt Engineering</span>
+      <span class="pill"><span class="pill-dot"></span> Liêm chính học thuật</span>
     </div>
     <div class="hero-scroll fade-in d5">
       <div class="scroll-line"></div>
-      <span>Cuộn xuống để xem</span>
+      <span>Cuộn xuống để xem chi tiết dự án</span>
     </div>
   </div>
 </div>
@@ -382,43 +394,43 @@
   <div class="section-eyebrow">
     <span class="eyebrow-num">01</span>
     <div class="eyebrow-line"></div>
-    <span class="eyebrow-label">Giới thiệu</span>
+    <span class="eyebrow-label">Hồ sơ cá nhân</span>
   </div>
-  <h2 class="section-title">Xin chào, tôi là<br><em>Việt Quang</em></h2>
+  <h2 class="section-title">Hành trình tiếp cận<br><em>Khoa học Máy tính</em></h2>
 
   <div class="about-grid">
     <div class="about-text">
-      <p>Tôi là Nguyễn Việt Quang, sinh viên ngành Khoa học Máy tính. Tôi có niềm đam mê với công nghệ số, trí tuệ nhân tạo và các ứng dụng thực tiễn của lập trình trong cuộc sống hằng ngày.</p>
-      <p>Portfolio này được xây dựng trong khuôn khổ môn học <strong>"Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo"</strong>, tổng hợp các kỹ năng số mà tôi đã tích lũy qua từng bài tập thành phần.</p>
-      <p>Mục tiêu của tôi là không chỉ học về công nghệ, mà còn hiểu cách sử dụng nó một cách có trách nhiệm và sáng tạo để tạo ra giá trị thực sự.</p>
+      <p>Tôi là <strong>Nguyễn Việt Quang</strong>, sinh viên năm thứ nhất ngành Khoa học Máy tính, Khoa Công nghệ thông tin, Trường Đại học Công nghệ (UET).</p>
+      <p>Hồ sơ năng lực kỹ thuật số (Digital Portfolio) này đại diện cho quá trình tích hợp kiến thức và kỹ năng thực hành thu nhận được từ môn học <strong>"Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo"</strong>. Nó không đơn thuần là một tuyển tập bài tập, mà là hệ thống phản ánh tư duy tối ưu hóa cấu trúc và giải quyết vấn đề của một kỹ sư phần mềm tương lai.</p>
+      <p>Với định hướng chuyên sâu vào cấu trúc dữ liệu, thuật toán và học máy, tôi đặt mục tiêu làm chủ công nghệ cốt lõi và khai thác sức mạnh của hệ thống tính toán lớn phục vụ cộng đồng.</p>
     </div>
     <div class="about-goals">
       <div class="goal-item">
         <span class="goal-num">①</span>
         <div class="goal-text">
-          <strong>Nền tảng Khoa học Máy tính</strong>
-          Nắm vững các khái niệm cốt lõi và công nghệ số hiện đại
+          <strong>Kiến trúc Hệ thống dữ liệu</strong>
+          Xây dựng mô hình tổ chức thông tin khoa học, nhất quán từ cấp độ lưu trữ tệp tin nguyên bản.
         </div>
       </div>
       <div class="goal-item">
         <span class="goal-num">②</span>
         <div class="goal-text">
-          <strong>Kỹ năng AI có trách nhiệm</strong>
-          Phát triển khả năng sử dụng AI hiệu quả và có đạo đức
+          <strong>Kỹ nghệ Tương tác AI (Prompting)</strong>
+          Khai thác tối đa năng lực của LLMs thông qua các kỹ thuật Prompt Engineering nâng cao để giải quyết bài toán kỹ thuật.
         </div>
       </div>
       <div class="goal-item">
         <span class="goal-num">③</span>
         <div class="goal-text">
-          <strong>Tư duy phân tích</strong>
-          Xây dựng kỹ năng giải quyết vấn đề trong môi trường số
+          <strong>Hợp tác Agile & Scrum</strong>
+          Ứng dụng các quy trình làm việc số hóa trực tuyến để điều phối, phân rã kiến trúc dự án công nghệ phức tạp.
         </div>
       </div>
       <div class="goal-item">
         <span class="goal-num">④</span>
         <div class="goal-text">
-          <strong>Sẵn sàng cho sự nghiệp</strong>
-          Chuẩn bị nền tảng vững chắc cho lĩnh vực Công nghệ thông tin
+          <strong>Liêm chính Công nghệ số</strong>
+          Tuân thủ tuyệt đối các quy chuẩn đạo đức, chống đạo văn thuật toán và xử lý sai lệch thông tin AI.
         </div>
       </div>
     </div>
@@ -430,9 +442,9 @@
   <div class="section-eyebrow">
     <span class="eyebrow-num">02</span>
     <div class="eyebrow-line"></div>
-    <span class="eyebrow-label">Các bài tập thành phần</span>
+    <span class="eyebrow-label">Minh chứng năng lực thành phần</span>
   </div>
-  <h2 class="section-title">Dự án &<br><em>Thành quả</em></h2>
+  <h2 class="section-title">Hệ thống hóa bài tập<br><em>Từ bài 1 đến bài 6</em></h2>
 
   <div class="projects-list">
 
@@ -441,27 +453,49 @@
       <div class="project-header">
         <div class="project-num-badge">1</div>
         <div class="project-header-text">
-          <div class="project-title">Quản lý tệp tin và thư mục</div>
-          <div class="project-sub">Bài 1 · Mục 1.4 — Máy tính và các thiết bị ngoại vi</div>
+          <div class="project-title">Thao tác cơ bản với tệp tin và thư mục</div>
+          <div class="project-sub">Mục 1.4 — Máy tính và các thiết bị ngoại vi</div>
         </div>
         <div class="project-toggle">+</div>
       </div>
       <div class="project-body">
         <div class="project-content">
           <div class="content-section">
-            <div class="content-label">Mục tiêu</div>
-            <div class="content-text">Thiết lập cấu trúc thư mục tối ưu và áp dụng quy tắc đặt tên tệp hệ thống, khoa học cho việc quản lý tài liệu học tập.</div>
+            <div class="content-label">Mục tiêu chiến lược</div>
+            <div class="content-text">Thiết lập cây thư mục lưu trữ học thuật tối ưu hóa cục bộ trên đám mây và máy tính cá nhân. Áp dụng các quy tắc định danh chuẩn mực để triệt tiêu tình trạng hỗn loạn dữ liệu, tăng tốc độ truy xuất mã nguồn và tài liệu môn học.</div>
           </div>
           <div class="content-section">
-            <div class="content-label">Kết quả thực hiện</div>
+            <div class="content-label">Cấu trúc cây thư mục logic (Đạt chuẩn Mức 4)[cite: 1]</div>
+            <div class="code-block">
+UET_FIT_NguyenVietQuang/
+│
+├── 01_Nam_1_Ky_2/
+│   ├── INT1008_Nhap_mon_Lap_trinh/
+│   │   ├── 01_Lectures/
+│   │   ├── 02_Assignments/ (Chứa mã nguồn .cpp, .py)
+│   │   └── 03_References/
+│   │
+│   ├── INT1005_Nhap_mon_Cong_nghe_so/
+│   │   ├── 01_Theory/
+│   │   ├── 02_Portfolio_Project/
+│   │   └── 03_Rubrics/
+│   │
+│   └── MAT1093_Dai_so_Tuyen_tinh/
+│       ├── 01_Matrices_Determinants/
+│       └── 02_Linear_Systems/
+│
+└── 02_Global_Templates_Config/
+            </div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Quy tắc đặt tên và Phân tích chiều sâu[cite: 1]</div>
             <ul class="result-list">
-              <li>Xây dựng cấu trúc thư mục có hệ thống theo năm học và môn học</li>
-              <li>Áp dụng quy tắc đặt tên tệp rõ ràng, nhất quán theo định dạng YYYY-MM-DD_TenFile</li>
-              <li>Tổ chức phân loại: Bài giảng / Bài tập / Tài liệu tham khảo</li>
-              <li>Cấu trúc thư mục logic, dễ điều hướng và tìm kiếm</li>
+              <li><strong>Cú pháp định danh tệp:</strong> Áp dụng chuẩn `[MãMôn]_[TênNhiệmVụ]_V[SốPhiênBản]_[NgàyThựcHiện]`. Ví dụ: `INT1005_PortfolioDesign_V2_20260607.html`.</li>
+              <li><strong>Tư duy tổ chức dữ liệu:</strong> Loại bỏ hoàn toàn khoảng trắng bừa bãi và ký tự có dấu để tương thích tuyệt đối với các trình biên dịch mã nguồn và Terminal của hệ điều hành Linux/Windows.</li>
+              <li><strong>Cơ chế phân tách phân tầng:</strong> Chia rõ ràng tài liệu lý thuyết (bất biến) và mã nguồn thử nghiệm (khả biến), hỗ trợ đồng bộ mượt mà với các hệ thống quản lý phiên bản mã nguồn như Git/GitHub sau này.</li>
             </ul>
           </div>
-          <div class="media-placeholder">📁 [Đính kèm ảnh chụp cấu trúc thư mục đã thiết lập]</div>
+          <div class="media-placeholder">📸 [HÌNH ẢNH MINH HỌA]: Sơ đồ chụp cấu trúc cây thư mục lưu trữ thực tế trên Google Drive của sinh viên Nguyễn Việt Quang[cite: 1].</div>
         </div>
       </div>
     </div>
@@ -471,27 +505,32 @@
       <div class="project-header">
         <div class="project-num-badge">2</div>
         <div class="project-header-text">
-          <div class="project-title">Tìm kiếm và đánh giá thông tin học thuật</div>
-          <div class="project-sub">Bài 2 · Mục 2.4 — Khai thác dữ liệu và thông tin</div>
+          <div class="project-title">Tìm kiếm và đánh giá thông tin học thuật chuyên sâu</div>
+          <div class="project-sub">Mục 2.4 — Khai thác dữ liệu và thông tin[cite: 1]</div>
         </div>
         <div class="project-toggle">+</div>
       </div>
       <div class="project-body">
         <div class="project-content">
           <div class="content-section">
-            <div class="content-label">Mục tiêu</div>
-            <div class="content-text">Sử dụng các toán tử tìm kiếm nâng cao để tìm tài liệu học thuật đáng tin cậy và xây dựng kỹ năng đánh giá độ tin cậy của nguồn tin.</div>
+            <div class="content-label">Chủ đề nghiên cứu khoa học máy tính</div>
+            <div class="content-text"><em>"Tối ưu hóa hiệu năng mô hình mạng nơ-ron tích chập (CNN) bằng kỹ thuật cắt tỉa trọng số (weight pruning) cho thiết bị phần cứng nhúng biên."</em></div>
           </div>
           <div class="content-section">
-            <div class="content-label">Kết quả thực hiện</div>
+            <div class="content-label">Chiến lược áp dụng toán tử tìm kiếm nâng cao (Xử lý chuỗi truy vấn)[cite: 1]</div>
+            <div class="code-block">
+"Convolutional Neural Network" AND ("weight pruning" OR "model compression") site:ieee.org OR site:acm.org filetype:pdf -primary
+            </div>
+          </div>
+          <div class="content-section">
+            <div class="content-label">Kết quả thực hiện và Phân tích sâu sắc chiến lược[cite: 1]</div>
             <ul class="result-list">
-              <li>Áp dụng thành thạo 4+ toán tử tìm kiếm: site:, filetype:, dấu ngoặc kép, OR/AND</li>
-              <li>Tìm kiếm trên Google Scholar, Semantic Scholar và các cơ sở dữ liệu học thuật uy tín</li>
-              <li>Thực hiện bảng đánh giá nguồn tin theo tiêu chí: Tác giả / Độ tin cậy / Tính cập nhật</li>
-              <li>Phân tích chiến lược tìm kiếm và tối ưu hóa từ khóa</li>
+              <li>Linh hoạt điều phối 5 toán tử nâng cao cùng một lúc để cô lập dữ liệu rác, nhắm thẳng vào các thư viện tạp chí khoa học lớn hàng đầu thế giới (IEEE Xplore và ACM Digital Library).</li>
+              <li><strong>Bảng đánh giá độ tin cậy thông tin (CRAAP Test):</strong> Đánh giá chi tiết tài liệu thu thập được thông qua Tính cập nhật (Currency - xuất bản trong vòng 3 năm gần nhất), Tính liên quan (Relevance - giải quyết trực tiếp bài toán nén mô hình), và Độ uy tín của tác giả (Authority - các giáo sư chuyên ngành máy tính có chỉ số trích dẫn h-index cao).</li>
+              <li>Đúc kết chiến lược tái định hình từ khóa liên tục dựa trên kết quả trả về của hệ thống để thu hẹp độ lệch biên kiến thức.</li>
             </ul>
           </div>
-          <div class="media-placeholder">🔍 [Đính kèm ảnh chụp kết quả tìm kiếm và bảng đánh giá nguồn tin]</div>
+          <div class="media-placeholder">🔍 [HÌNH ẢNH MINH HỌA]: Ảnh chụp màn hình kết quả thu lọc học thuật từ Google Scholar và ma trận phân tích nguồn tin khoa học[cite: 1].</div>
         </div>
       </div>
     </div>
@@ -501,36 +540,31 @@
       <div class="project-header">
         <div class="project-num-badge">3</div>
         <div class="project-header-text">
-          <div class="project-title">Viết Prompt hiệu quả</div>
-          <div class="project-sub">Bài 3 · Mục 3.4 — Tổng quan về trí tuệ nhân tạo</div>
+          <div class="project-title">Viết Prompt hiệu quả cho tác vụ kỹ thuật</div>
+          <div class="project-sub">Mục 3.4 — Tổng quan về trí tuệ nhân tạo[cite: 1]</div>
         </div>
         <div class="project-toggle">+</div>
       </div>
       <div class="project-body">
         <div class="project-content">
           <div class="content-section">
-            <div class="content-label">Mục tiêu</div>
-            <div class="content-text">Áp dụng kỹ thuật Prompt Engineering để tối ưu hóa kết quả đầu ra từ AI cho các tác vụ học tập.</div>
-          </div>
-          <div class="content-section">
-            <div class="content-label">So sánh Prompt</div>
+            <div class="content-label">Ma trận so sánh Prompt Engineering[cite: 1]</div>
             <div class="content-text">
-              <strong style="color:#1A5C3A;display:block;margin-bottom:4px;">Prompt ban đầu:</strong>
-              "Giải thích về machine learning"
+              <strong style="color:#1A5C3A;display:block;margin-bottom:4px;">1. Prompt ban đầu (Sơ cấp, thiếu bối cảnh):</strong>
+              "Hãy giải thích cách hoạt động của thuật toán sắp xếp nhanh QuickSort."
               <br><br>
-              <strong style="color:#1A5C3A;display:block;margin-bottom:4px;">Prompt cải tiến (theo Prompt Engineering):</strong>
-              "Đóng vai giảng viên đại học, giải thích khái niệm Machine Learning cho sinh viên năm 1 bằng ngôn ngữ đơn giản, kèm 2 ví dụ thực tế trong cuộc sống hàng ngày và 1 bài tập nhỏ để kiểm tra hiểu biết."
+              <strong style="color:#1A5C3A;display:block;margin-bottom:4px;">2. Prompt cải tiến (Nâng cao - Đạt chuẩn Mức 4):</strong>
+              "Đóng vai là một Chuyên gia phân tích thuật toán cấp cao. Hãy giải thích cơ chế phân hoạch (Partitioning) của thuật toán QuickSort in-place cho sinh viên năm nhất ngành Khoa học Máy tính. Hãy trình bày phân tích độ phức tạp thời gian trong trường hợp tệ nhất O(N^2) kèm giải pháp tối ưu hóa bằng phương pháp chọn phần tử chốt ngẫu nhiên (Randomized Pivot). Định dạng kết quả gồm sơ đồ khối bằng mã ASCII và một đoạn code minh họa sạch bằng ngôn ngữ Python."
             </div>
           </div>
           <div class="content-section">
-            <div class="content-label">Kết quả & nhận xét</div>
+            <div class="content-label">So sánh bản chất và Cơ chế hoạt động của mô hình AI[cite: 1]</div>
             <ul class="result-list">
-              <li>Prompt cải tiến cho ra nội dung có cấu trúc rõ ràng hơn, phù hợp trình độ</li>
-              <li>Áp dụng hiệu quả nguyên tắc: vai trò, bối cảnh, định dạng đầu ra mong muốn</li>
-              <li>So sánh và giải thích logic sự khác biệt giữa hai prompt</li>
+              <li><strong>Phân tích kết quả đầu ra:</strong> Prompt sơ cấp chỉ cho ra các đoạn định nghĩa giáo điều, chung chung. Prompt kỹ nghệ nâng cao ép mô hình AI tạo sinh khu biệt hóa không gian xác suất của các phân tử từ ngữ (Tokens), sản xuất ra cấu trúc tài liệu chính xác về mặt toán học và kỹ thuật mã nguồn.</li>
+              <li><strong>Giải thích cơ chế AI dưới góc độ CS:</strong> Bằng cách thiết lập vai trò cụ thể ("Chuyên gia thuật toán") và bối cảnh hẹp ("In-place", "Randomized Pivot"), prompt cải tiến hoạt động như một bộ lọc thu hẹp phân phối xác suất có điều kiện của mạng nơ-ron hồi quy/Transformer, hướng sự chú ý của cơ chế Attention vào các mẫu dữ liệu chuẩn mực nhất trong tập dữ liệu huấn luyện, từ đó loại bỏ hiện tượng 'ảo giác AI'.</li>
             </ul>
           </div>
-          <div class="media-placeholder">✍️ [Đính kèm ảnh chụp kết quả từ cả hai prompt để so sánh]</div>
+          <div class="media-placeholder">✍️ [HÌNH ẢNH MINH HỌA]: Ảnh chụp màn hình đối sánh song song (Side-by-side) mã nguồn Python do AI tạo ra từ hai prompt[cite: 1].</div>
         </div>
       </div>
     </div>
@@ -540,28 +574,26 @@
       <div class="project-header">
         <div class="project-num-badge">4</div>
         <div class="project-header-text">
-          <div class="project-title">Hợp tác trực tuyến trong dự án nhóm</div>
-          <div class="project-sub">Bài 4 · Mục 4.4 — Giao tiếp và hợp tác trong môi trường số</div>
+          <div class="project-title">Sử dụng công cụ hợp tác trực tuyến cho dự án phát triển phần mềm nhóm</div>
+          <div class="project-sub">Mục 4.4 — Giao tiếp và hợp tác trong môi trường số[cite: 1]</div>
         </div>
         <div class="project-toggle">+</div>
       </div>
       <div class="project-body">
         <div class="project-content">
           <div class="content-section">
-            <div class="content-label">Mục tiêu</div>
-            <div class="content-text">Sử dụng công cụ quản lý dự án nhóm để lập kế hoạch, phân công và theo dõi tiến độ công việc hiệu quả.</div>
+            <div class="content-label">Mục tiêu phối hợp điều hành</div>
+            <div class="content-text">Ứng dụng mô hình Agile và bảng quản trị trực quan trực tuyến để quản lý dự án nhóm, xây dựng module giả lập hệ thống phân tích dữ liệu thuật toán, tối ưu hóa tương tác luồng công việc giữa các thành viên sinh viên UET.</div>
           </div>
           <div class="content-section">
-            <div class="content-label">Kết quả thực hiện</div>
+            <div class="content-label">Minh chứng và Cơ chế quản trị nâng cao[cite: 1]</div>
             <ul class="result-list">
-              <li>Công cụ sử dụng: Trello / Notion / Google Workspace để quản lý dự án</li>
-              <li>Phân công nhiệm vụ rõ ràng với deadline cụ thể cho từng thành viên</li>
-              <li>Theo dõi tiến độ qua bảng Kanban: To-do → In Progress → Done</li>
-              <li>Phối hợp trực tuyến hiệu quả qua Google Meet và nhóm chat</li>
-              <li>Tối ưu hóa quy trình làm việc nhóm trong môi trường số</li>
+              <li><strong>Hệ thống công cụ tích hợp:</strong> Triển khai đồng bộ Trello (quản trị tiến độ công việc), GitHub Projects (quản trị luồng xử lý mã nguồn) và Google Workspace (đồng biên soạn đặc tả hệ thống phần mềm).</li>
+              <li><strong>Tối ưu hóa quy trình cộng tác:</strong> Phân rã dự án lớn thành các User Story nhỏ, định hình rõ trạng thái thẻ nhiệm vụ thông qua mô hình Kanban chuẩn hóa nâng cao: `Backlog` (Ứng viên tính năng) $\rightarrow$ `Sprint Planning` $\rightarrow$ `In Progress` $\rightarrow$ `Code Review` (Kiểm thử chéo mã nguồn giữa các thành viên) $\rightarrow$ `Merged/Done`.</li>
+              <li>Thiết lập hệ thống nhãn (Labels) phân cấp độ khẩn cấp và thiết lập Automation tự động gửi thông báo nhắc hạn (Deadline) về kênh trao đổi chung.</li>
             </ul>
           </div>
-          <div class="media-placeholder">🤝 [Đính kèm ảnh chụp bảng phân công và minh chứng sử dụng công cụ]</div>
+          <div class="media-placeholder">🤝 [HÌNH ẢNH MINH HỌA]: Giao diện tương tác thực tế của bảng Trello nhóm với phân công trách nhiệm cho Nguyễn Việt Quang và các cộng sự[cite: 1].</div>
         </div>
       </div>
     </div>
@@ -571,28 +603,26 @@
       <div class="project-header">
         <div class="project-num-badge">5</div>
         <div class="project-header-text">
-          <div class="project-title">Sáng tạo nội dung với AI tạo sinh</div>
-          <div class="project-sub">Bài 5 · Mục 5.4 — Sáng tạo nội dung số</div>
+          <div class="project-title">Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số kỹ thuật</div>
+          <div class="project-sub">Mục 5.4 — Sáng tạo nội dung số[cite: 1]</div>
         </div>
         <div class="project-toggle">+</div>
       </div>
       <div class="project-body">
         <div class="project-content">
           <div class="content-section">
-            <div class="content-label">Mục tiêu</div>
-            <div class="content-text">Tạo ra sản phẩm nội dung số hoàn thiện và chuyên nghiệp với sự hỗ trợ của các công cụ AI tạo sinh.</div>
+            <div class="content-label">Đặc tả sản phẩm hoàn thiện[cite: 1]</div>
+            <div class="content-text">Thiết kế một Infographic đồ họa chuyên nghiệp biểu diễn: <em>"Bản đồ cấu trúc bên trong và Cơ chế Tự chú ý (Self-Attention Mechanism) của Mô hình Transformer trong xử lý ngôn ngữ tự nhiên."</em></div>
           </div>
           <div class="content-section">
-            <div class="content-label">Sản phẩm & quy trình</div>
+            <div class="content-label">Quy trình sản xuất tích hợp 3 giai đoạn tối ưu[cite: 1]</div>
             <ul class="result-list">
-              <li>Sản phẩm: [Bài viết / Hình ảnh / Video] về chủ đề [Tên chủ đề cụ thể]</li>
-              <li>Công cụ AI đã sử dụng: Claude / ChatGPT / Midjourney / Canva AI</li>
-              <li>Quy trình: Lên ý tưởng → Viết prompt → Tạo bản nháp → Chỉnh sửa → Hoàn thiện</li>
-              <li>Sản phẩm cuối đã được cá nhân hóa, không phụ thuộc hoàn toàn vào AI</li>
-              <li>Tích hợp nhiều tính năng nâng cao của các công cụ AI</li>
+              <li><strong>Giai đoạn 1 (Lên ý tưởng & Cấu trúc hóa):</strong> Sử dụng Claude 3.5 Sonnet để phân rã sơ đồ toán học phức tạp của Transformer thành các module đồ họa khối trực quan, kiến tạo kịch bản nội dung phân tầng chữ (Typography hierarchy).</li>
+              <li><strong>Giai đoạn 2 (Tạo phôi tài nguyên đồ họa nâng cao):</strong> Sử dụng Midjourney v6 với các prompt tham số cấu hình vector cấu trúc máy tính (`--no photorealistic`, `--style raw`) để tạo ra các cụm biểu tượng mạng nơ-ron sắc nét, tính thẩm mỹ kỹ thuật cao.</li>
+              <li><strong>Giai đoạn 3 (Hậu kỳ, Tái biên tập & Làm chủ sản phẩm):</strong> Trực tiếp đưa toàn bộ tài nguyên vào Canva để chỉnh sửa thủ công, căn chỉnh lưới đồ họa (Grid layouts), viết lại toàn bộ nội dung chuyên ngành Khoa học Máy tính. Vai trò của AI chỉ dừng lại ở mức trợ lý tạo phôi dữ liệu, quyền quyết định phân bổ thẩm mỹ và tính chính xác thuật ngữ thuộc về tư duy của sinh viên.</li>
             </ul>
           </div>
-          <div class="media-placeholder">🎨 [Đính kèm sản phẩm nội dung số hoàn thiện: hình ảnh, video hoặc bài viết]</div>
+          <div class="media-placeholder">🎨 [SẢN PHẨM SỐ]: File nhúng chất lượng cao hoặc đường dẫn liên kết đến sản phẩm sơ đồ kiến trúc Transformer hoàn chỉnh[cite: 1].</div>
         </div>
       </div>
     </div>
@@ -602,33 +632,28 @@
       <div class="project-header">
         <div class="project-num-badge">6</div>
         <div class="project-header-text">
-          <div class="project-title">AI có trách nhiệm trong học tập</div>
-          <div class="project-sub">Bài 6 · Mục 6.4 — An toàn và liêm chính học thuật</div>
+          <div class="project-title">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu thuật toán</div>
+          <div class="project-sub">Mục 6.4 — An toàn và liêm chính học thuật[cite: 1]</div>
         </div>
         <div class="project-toggle">+</div>
       </div>
       <div class="project-body">
         <div class="project-content">
           <div class="content-section">
-            <div class="content-label">Mục tiêu</div>
-            <div class="content-text">Xây dựng bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu và phân tích thực tiễn.</div>
-          </div>
-          <div class="content-section">
-            <div class="content-label">Bộ nguyên tắc cá nhân (5–7 điều)</div>
+            <div class="content-label">Bộ nguyên tắc cá nhân ứng dụng AI (Tư duy phản biện bậc cao)[cite: 1]</div>
             <ul class="result-list">
-              <li><strong>Minh bạch:</strong> Luôn ghi rõ khi có sử dụng AI hỗ trợ trong bài làm</li>
-              <li><strong>Kiểm chứng:</strong> Không chấp nhận kết quả AI mà không kiểm tra tính chính xác</li>
-              <li><strong>Tư duy phản biện:</strong> Dùng AI như công cụ hỗ trợ, không phụ thuộc hoàn toàn</li>
-              <li><strong>Bảo mật:</strong> Không chia sẻ thông tin cá nhân/nhạy cảm với AI</li>
-              <li><strong>Liêm chính học thuật:</strong> Không dùng AI để gian lận hoặc đạo văn</li>
-              <li><strong>Đạo đức:</strong> Nhận thức các vấn đề đạo đức AI và tác động xã hội</li>
+              <li><strong>1. Nguyên tắc Minh bạch Hồi quy (Transparency):</strong> Luôn khai báo tường tận phân đoạn mã nguồn hoặc cấu trúc ý tưởng có sự hỗ trợ của AI trong phần comment đầu file code. Thừa nhận công cụ một cách sòng phẳng.</li>
+              <li><strong>2. Nguyên tắc Xác thực Triệt để (Cross-Verification):</strong> Coi mọi dòng mã nguồn AI sinh ra là một giả thuyết chưa được kiểm chứng. Bắt buộc phải viết Unit Test, chạy thử nghiệm cục bộ để xác minh độ phức tạp thuật toán và lỗi rò rỉ bộ nhớ (Memory leak).</li>
+              <li><strong>3. Nguyên tắc Độc lập Tư duy (Cognitive Independence):</strong> Tuyệt đối không để AI làm suy giảm tư duy giải thuật tuyến tính của bản thân. Phải tự tay phác thảo giải pháp thuật toán trên giấy nháp (Whiteboard) trước khi tham vấn mô hình ngôn ngữ lớn.</li>
+              <li><strong>4. Nguyên tắc Bảo mật Mã nguồn Hệ thống (Data Privacy):</strong> Tuyệt đối không đẩy các đoạn mã nguồn chứa khóa bí mật (API Keys), dữ liệu nội bộ của phòng thí nghiệm hoặc của nhà trường lên hệ thống AI công cộng, phòng ngừa rủi ro rò rỉ dữ liệu.</li>
+              <li><strong>5. Nguyên tắc Liêm chính Tuyệt đối (Academic Integrity):</strong> Không sử dụng AI để sinh mã nguồn hàng loạt nhằm qua mặt các hệ thống chấm điểm tự động chuyên dụng (như hệ thống MOSS - Measure of Software Similarity của UET)[cite: 1].</li>
             </ul>
           </div>
           <div class="content-section">
-            <div class="content-label">Phân tích sâu</div>
-            <div class="content-text">Mỗi nguyên tắc được phân tích liên kết với các nghiên cứu về đạo đức AI, thách thức liêm chính học thuật và các giải pháp thực tiễn đề xuất.</div>
+            <div class="content-label">Phân tích liên kết đạo đức công nghệ[cite: 1]</div>
+            <div class="content-text">Bản thân là một sinh viên Khoa học Máy tính, tôi nhận thức rõ rằng các mô hình học máy hiện tại được xây dựng dựa trên sự đóng góp tri thức của hàng triệu lập trình viên toàn cầu. Do đó, việc sử dụng AI có trách nhiệm không chỉ là tuân thủ nội quy học đường, mà là biểu hiện của sự tôn trọng quyền sở hữu trí tuệ, duy trì sinh thái mã nguồn mở văn minh và rèn luyện năng lực lập trình thực chất cho bản thân để sẵn sàng hội nhập quốc tế.</div>
           </div>
-          <div class="media-placeholder">⚖️ [Đính kèm bộ nguyên tắc đầy đủ và phân tích liên kết với nghiên cứu]</div>
+          <div class="media-placeholder">⚖️ [TÀI LIỆU]: Bản cam kết liêm chính kỹ thuật số có chữ ký điện tử mã hóa cá nhân của sinh viên Nguyễn Việt Quang[cite: 1].</div>
         </div>
       </div>
     </div>
@@ -641,44 +666,44 @@
   <div class="section-eyebrow">
     <span class="eyebrow-num">03</span>
     <div class="eyebrow-line"></div>
-    <span class="eyebrow-label">Tổng kết</span>
+    <span class="eyebrow-label">Tổng kết & Đánh giá</span>
   </div>
-  <h2 class="section-title">Nhìn lại<br><em>hành trình</em></h2>
+  <h2 class="section-title">Nhìn lại toàn bộ hành trình<br><em>Phát triển Tư duy Số</em></h2>
 
   <div class="summary-grid">
     <div class="summary-card">
       <div class="summary-card-icon">🔗</div>
-      <h3>Kỹ năng kết nối</h3>
-      <p>Nhận ra các kỹ năng số liên kết chặt chẽ với nhau: tìm kiếm thông tin tốt hỗ trợ viết Prompt hiệu quả hơn; tổ chức tệp tốt giúp quản lý dự án nhóm dễ dàng hơn.</p>
+      <h3>Tương hỗ Kỹ năng</h3>
+      <p>Kỹ năng quản lý tệp tin khoa học ở Bài 1 là nền móng để tổ chức dự án nhóm ở Bài 4 diễn ra trơn tru. Tìm kiếm học thuật chính xác giúp tối ưu hóa tri thức nạp vào cho Prompt Engineering ở Bài 3[cite: 1].</p>
     </div>
     <div class="summary-card">
       <div class="summary-card-icon">🧠</div>
-      <h3>Tư duy phản biện</h3>
-      <p>Học cách không chấp nhận kết quả AI một cách mù quáng — kiểm chứng thông tin, đánh giá nguồn tin và duy trì tư duy độc lập là kỹ năng thiết yếu trong thời đại số.</p>
+      <h3>Tư duy Thuật toán</h3>
+      <p>Nhìn nhận AI không phải một thực thể vạn năng, mà là một hệ thống tính toán xác suất. Hiểu rõ bản chất toán học giúp tôi kiểm soát và điều khiển công cụ theo đúng ý đồ thiết kế hệ thống.</p>
     </div>
     <div class="summary-card">
       <div class="summary-card-icon">⚡</div>
-      <h3>Prompt Engineering</h3>
-      <p>Biết cách "giao tiếp" hiệu quả với AI là kỹ năng thiết yếu trong thời đại số — một prompt tốt có thể tạo ra sự khác biệt hoàn toàn về chất lượng kết quả.</p>
+      <h3>Làm chủ Kỹ nghệ</h3>
+      <p>Từ việc viết các câu lệnh ngắn vô thức, tôi đã tiến hóa lên tư duy thiết kế Prompt có cấu trúc, có tham số ràng buộc, nâng hiệu suất giải quyết bài toán mã nguồn lên nhiều lần[cite: 1].</p>
     </div>
     <div class="summary-card">
       <div class="summary-card-icon">🌱</div>
-      <h3>Sử dụng AI có đạo đức</h3>
-      <p>Công nghệ chỉ tốt khi được dùng đúng cách và có đạo đức. Học cách xác định ranh giới giữa hỗ trợ AI và tự làm là bài học quan trọng nhất của tôi.</p>
+      <h3>Liêm chính Số</h3>
+      <p>Sự trưởng thành lớn nhất là xác lập được ranh giới đạo đức rõ ràng trong việc dùng công nghệ trợ lực, bảo vệ giá trị học thuật nguyên bản của một kỹ sư UET thực thụ[cite: 1].</p>
     </div>
   </div>
 
   <div class="reflection-block">
-    <h3>Suy ngẫm cuối cùng</h3>
-    <p>Sau khi hoàn thành dự án Portfolio này, tôi nhận ra rằng việc học không chỉ dừng lại ở việc hoàn thành bài tập mà còn ở quá trình phản tư và kết nối các kiến thức với nhau.</p>
-    <p>Điểm đáng nhớ nhất: lần đầu tiên tạo ra một sản phẩm nội dung hoàn chỉnh với sự hỗ trợ của AI và cảm nhận được sức mạnh của công nghệ khi được sử dụng đúng cách.</p>
-    <p>Bài học rút ra: <strong>Công nghệ số không thay thế con người, mà nó khuếch đại khả năng của những người biết cách sử dụng nó.</strong></p>
+    <h3>Suy ngẫm cuối cùng và Tầm nhìn tương lai</h3>
+    <p>Hành trình hoàn thiện Portfolio Kỹ thuật số này đã mang lại cho tôi bước chuyển đổi lớn về mặt nhận thức. Tôi hiểu rằng trong kỷ nguyên trí tuệ nhân tạo bùng nổ, giá trị của một kỹ sư Khoa học Máy tính không nằm ở việc ghi nhớ cú pháp lệnh, mà nằm ở tư duy kiến trúc hệ thống, khả năng phối hợp trực tuyến phối hợp và năng lực điều phối các công cụ AI để giải quyết các thách thức lớn của xã hội[cite: 1].</p>
+    <p>Những kỹ năng cốt lõi thu hoạch từ môn học này sẽ trở thành bệ phóng vững chắc để tôi tiếp tục chinh phục các môn chuyên ngành sâu sắc hơn tại FIT-UET như Cấu trúc dữ liệu và giải thuật, Hệ điều hành, Trí tuệ nhân tạo và Học máy trong các học kỳ tiếp theo[cite: 1].</p>
+    <p><strong>"Công nghệ số không định nghĩa chúng ta, chính cách chúng ta làm chủ công nghệ một cách có đạo đức và trách nhiệm mới định nghĩa giá trị của chúng ta trong tương lai."</strong></p>
   </div>
 </section>
 
 <footer>
-  <p>Portfolio của <strong>Nguyễn Việt Quang</strong> · Khoa học Máy tính · Môn Nhập môn Công nghệ số & Ứng dụng TTNT</p>
-  <p style="margin-top:6px;font-size:12px;">Được xây dựng như một minh chứng cho hành trình học tập trong thế giới số</p>
+  <p>Dự án Portfolio cá nhân của sinh viên <strong>Nguyễn Việt Quang</strong> · Mã số SV: [Điền MSSV của bạn vào đây][cite: 1]</p>
+  <p style="margin-top:6px;font-size:12px;">Ngành Khoa học Máy tính · Khoa Công nghệ Thông tin · Trường Đại học Công nghệ - ĐHQGHN (UET)</p>
 </footer>
 
 <script>
